@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITI Student Digital ID Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">ITI</div>
+    <div>
+      <h2>ITI DIGITAL ID</h2>
+      <small>STUDENT MANAGEMENT SYSTEM</small>
+    </div>
+  </div>
+  <span class="status">● DEMO VERSION</span>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="gold-tag">SMART STUDENT PORTAL</span>
+    <h1>Digital Identity <span>& Verification</span></h1>
+    <p>
+      Student Digital ID Card & Certificate Verification Generator
+    </p>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <span>01</span>
+      <h3>Student Registration</h3>
+      <p>Register student details</p>
+    </div>
+    <div class="stat-card">
+      <span>02</span>
+      <h3>Digital ID Card</h3>
+      <p>Generate student ID</p>
+    </div>
+    <div class="stat-card">
+      <span>03</span>
+      <h3>QR Verification</h3>
+      <p>Verify student records</p>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="section-heading">
+      <div>
+        <span class="gold-tag">NEW REGISTRATION</span>
+        <h2>Student Information</h2>
+      </div>
+      <span class="form-number">FORM / 001</span>
+    </div>
+
+    <form id="studentForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Student Full Name *</label>
+          <input name="name" required placeholder="Enter student name">
+        </div>
+
+        <div class="field">
+          <label>Father's Name *</label>
+          <input name="fatherName" required placeholder="Enter father's name">
+        </div>
+
+        <div class="field">
+          <label>Roll Number *</label>
+          <input name="rollNo" required placeholder="Enter roll number">
+        </div>
+
+        <div class="field">
+          <label>ITI Trade *</label>
+          <select name="trade" required>
+            <option value="">Select Trade</option>
+            <option>IT / ITES</option>
+            <option>Computer Operator and Programming Assistant</option>
+            <option>Electrician</option>
+            <option>Fitter</option>
+            <option>Electronics Mechanic</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Institute Name *</label>
+          <input name="institute" required placeholder="Enter ITI name">
+        </div>
+
+        <div class="field">
+          <label>Academic Session *</label>
+          <input name="session" required placeholder="2026-2027">
+        </div>
+
+        <div class="field full">
+          <label>Mobile Number</label>
+          <input name="phone" type="tel" maxlength="10"
+            placeholder="Enter mobile number">
+        </div>
+
+      </div>
+
+      <button class="primary-btn" type="submit">
+        Generate Digital ID →
+      </button>
+
+      <p id="message" class="message"></p>
+    </form>
+  </section>
+
+  <section id="result" class="result-section hidden">
+    <div class="section-heading">
+      <div>
+        <span class="gold-tag">REGISTRATION SUCCESSFUL</span>
+        <h2>Your Digital ID Card</h2>
+      </div>
+    </div>
+
+    <div class="id-card" id="idCard">
+      <div class="id-top">
+        <div class="mini-logo">ITI</div>
+        <div>
+          <h3>STUDENT IDENTITY CARD</h3>
+          <small>INSTITUTE STUDENT PORTAL</small>
+        </div>
+      </div>
+
+      <div class="id-body">
+        <div class="avatar" id="avatar">ST</div>
+        <div class="student-info">
+          <h2 id="cardName">Student Name</h2>
+          <p><b>Student ID:</b> <span id="cardId"></span></p>
+          <p><b>Roll No:</b> <span id="cardRoll"></span></p>
+          <p><b>Trade:</b> <span id="cardTrade"></span></p>
+          <p><b>Session:</b> <span id="cardSession"></span></p>
+          <p><b>Institute:</b> <span id="cardInstitute"></span></p>
+        </div>
+      </div>
+
+      <div class="id-bottom">
+        <span>STUDENT DIGITAL ID</span>
+        <span>DEMO PROJECT</span>
+      </div>
+    </div>
+
+    <div class="qr-panel">
+      <div>
+        <h3>QR Verification Code</h3>
+        <p>Scan to check the saved student record.</p>
+      </div>
+      <img id="qrImage" alt="Student QR Code">
+    </div>
+
+    <button class="primary-btn" onclick="printID()">
+      Print / Save ID
+    </button>
+  </section>
+
+  <section class="verify-box">
+    <span class="gold-tag">RECORD CHECK</span>
+    <h2>Verify Student ID</h2>
+    <p>Enter a Student ID to check its record.</p>
+    <div class="verify-input">
+      <input id="verifyId" placeholder="Example: ITI-123456789">
+      <button class="primary-btn" onclick="verifyStudent()">Verify</button>
+    </div>
+    <div id="verifyResult"></div>
+  </section>
+
+  <footer>
+    <p>ITI Student Digital ID & Certificate Verification Generator</p>
+    <small>Educational Demonstration Project • Not an official government ID</small>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
